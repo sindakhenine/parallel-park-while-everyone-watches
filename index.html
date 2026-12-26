@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no"
+    />
+    <meta name="theme-color" content="#101829" />
+    <title>Parallel Park While Everyone Watches</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffcb36' rx='7'/%3E%3Cpath fill='%23182130' d='M9 5h9a7 7 0 0 1 0 14h-3v8H9zm6 5v4h3a2 2 0 0 0 0-4'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <canvas id="street" aria-label="Three-dimensional parking game"></canvas>
+    <div id="vignette"></div>
+    <section id="menu">
+      <h1 aria-label="Parallel Park While Everyone Watches">
+        <span class="title-one">PARALLEL</span>
+        <span class="title-two"
+          >PARK<svg class="eyes" viewBox="0 0 170 142" aria-hidden="true">
+            <g transform="rotate(10 86 74)" stroke="#101827" stroke-width="7">
+              <ellipse cx="57" cy="82" rx="33" ry="50" fill="#fffae9" />
+              <ellipse cx="114" cy="76" rx="33" ry="50" fill="#fffae9" />
+              <g fill="#101827" stroke="none">
+                <ellipse cx="69" cy="90" rx="17" ry="27" />
+                <ellipse cx="126" cy="84" rx="17" ry="27" />
+              </g>
+              <g fill="white" stroke="none">
+                <circle cx="74" cy="79" r="6" />
+                <circle cx="131" cy="73" r="6" />
+              </g>
+            </g>
+            <path d="M66 26 49 2 39 12ZM81 22 86 0 97 4ZM46 35 15 24 14 37Z" fill="#ffca30" /></svg
+        ></span>
+        <span class="tagline">While Everyone Watches</span>
+        <svg class="underline" viewBox="0 0 450 27" aria-hidden="true">
+          <path fill="#ffc82e" d="M0 23Q190 -7 421 6L448 12Q272 8 122 22L144 16 16 26Z" />
+        </svg>
+      </h1>
+      <div class="menu-buttons">
+        <div id="select">
+          <button id="prev" aria-label="Previous street">
+            <svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7" /></svg>
+          </button>
+          <div id="street-name" aria-live="polite">
+            <div class="eyebrow">
+              <span id="street-idx">STREET 01 / 03</span><i></i><span id="difficulty">Easy</span>
+            </div>
+            <strong id="level">The Sunday Cafe</strong>
+          </div>
+          <button id="next" aria-label="Next street">
+            <svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" /></svg>
+          </button>
+        </div>
+        <button class="primary" id="start">
+          Start Parking <svg viewBox="0 0 32 24"><path d="m6 4 8 8-8 8M17 4l8 8-8 8" /></svg>
+        </button>
+      </div>
+    </section>
+    <div id="hud" hidden>
+      <div class="metrics">
+        <div id="street-meta"><small id="street-no"></small><b id="street-title"></b></div>
+        <div><small>Time</small><b id="timer">0:00.0</b></div>
+        <div><small>Curb distance</small><b id="distance"></b></div>
+        <div id="meter">
+          <div><small>Public shame</small><b id="percent"></b></div>
+          <div class="track"><div id="fill"></div></div>
+        </div>
+      </div>
+      <div id="bottom">
+        <div id="status"></div>
+        <div id="hold" hidden><div id="progress"></div></div>
+        <div class="hints">
+          <span><kbd>W</kbd><kbd>S</kbd> Drive</span><span><kbd>A</kbd><kbd>D</kbd> Steer</span
+          ><span><kbd>Space</kbd> Brake</span><span><kbd>C</kbd> Camera</span><span><kbd>R</kbd> Retry</span>
+        </div>
+      </div>
+      <div id="touch">
+        <div>
+          <button data-key="ArrowLeft" aria-label="Steer left">
+            <svg viewBox="0 0 24 24"><path d="M20 12H4m8 8-8-8 8-8" /></svg></button
+          ><button data-key="ArrowRight" aria-label="Steer right">
+            <svg viewBox="0 0 24 24"><path d="M4 12h16m-8 8 8-8-8-8" /></svg>
+          </button>
+        </div>
+        <button data-key="Space" aria-label="Handbrake">Brake</button>
+        <div class="pedals">
+          <button data-key="ArrowUp">
+            <svg viewBox="0 0 24 24"><path d="m5 15 7-7 7 7" /></svg>Forward</button
+          ><button data-key="ArrowDown">
+            Reverse<svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7" /></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div id="utilities">
+      <button id="reset" class="round" aria-label="Restart (R)" hidden>
+        <svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.4 7M3 4v7h7" /></svg>
+      </button>
+      <button id="camera" class="round" aria-label="Change camera (C)" hidden>
+        <svg viewBox="0 0 24 24">
+          <path d="M2 7h5l2-3h6l2 3h5v13H2Z" />
+          <circle cx="12" cy="13" r="4" />
+        </svg>
+      </button>
+      <button id="help" class="round" aria-label="Controls">
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M8 5h8q4 0 5 6l1 5q0 5-4 2l-3-3H9l-3 3q-4 3-4-2l1-5q1-6 5-6ZM6 10h4M8 8v4m7-1h.1m2.8-2.2h.1"
+          />
+        </svg>
+      </button>
+      <button id="mute" class="round" aria-label="Mute sound">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 9h4l5-5v16l-5-5H3Z" />
+          <path class="on" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14" />
+          <path class="off" d="m16 9 6 6m0-6-6 6" />
+        </svg>
+      </button>
+    </div>
+    <div id="bubble" role="status" aria-live="polite" hidden></div>
+    <div id="fled" hidden>Fled the scene</div>
+    <dialog id="instructions">
+      <button class="round close" aria-label="Close controls">&times;</button>
+      <h2>How to park</h2>
+      <p>
+        Reverse into the painted bay. Get all four wheels inside, straighten up, then hold still for one
+        second when it turns green.
+      </p>
+      <div class="desktop-help">
+        <div><span>Accelerate</span><kbd>W</kbd> or <kbd>Up</kbd></div>
+        <div><span>Brake / Reverse</span><kbd>S</kbd> or <kbd>Down</kbd></div>
+        <div><span>Steer</span><kbd>A</kbd><kbd>D</kbd> or <kbd>Left</kbd><kbd>Right</kbd></div>
+        <div><span>Handbrake</span><kbd>Space</kbd></div>
+        <div><span>Cycle camera</span><kbd>C</kbd></div>
+        <div><span>Retry</span><kbd>R</kbd></div>
+      </div>
+      <p class="mobile-help">
+        Hold either pedal to drive. Use the arrows to steer and Brake to stop quickly. Tap the camera for
+        another angle.
+      </p>
+      <p>
+        Bumper taps add 15% shame, curb scrapes add 8%, and each honk adds 6%. At 100%, you flee the scene.
+      </p>
+      <button class="primary" id="resume">Got it</button>
+      <button class="link home">Street selection</button>
+    </dialog>
+    <section id="report" hidden>
+      <article>
+        <div class="paper-top"><span id="outcome"></span><span id="card-id"></span></div>
+        <h2>Public Parking<br />Report Card</h2>
+        <div id="grade"></div>
+        <div id="card-place"></div>
+        <div id="stats"></div>
+        <blockquote id="verdict"></blockquote>
+        <div class="actions">
+          <button id="continue" class="primary">Next Street</button><button id="retry">Retry (R)</button>
+        </div>
+        <button id="download">
+          <svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" /></svg>Download Report Card
+          (PNG)
+        </button>
+        <button class="link home">Street selection</button>
+      </article>
+    </section>
+    <a class="builder" href="https://fistbump.world/" target="_blank" rel="noopener noreferrer"
+      >Built by Sinda | fistbump.world</a
+    >
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

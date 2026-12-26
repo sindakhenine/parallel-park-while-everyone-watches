@@ -1,0 +1,10 @@
+{
+  "roles": ["aussie","aussieWoman","grump","critic","newYork","guest"],
+  "female": ["aussieWoman","guest"],
+  "parts": [
+    "aussie","aussieWoman","grump","aussie","grump","guest","aussieWoman","critic",
+    "newYork","aussieWoman","guest","critic","critic","newYork","aussieWoman","grump",
+    "aussie","grump","guest","newYork","newYork","newYork","aussie",
+    "aussie","aussieWoman","grump","guest","newYork","critic","aussie","aussieWoman","critic"
+  ]
+}

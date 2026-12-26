@@ -1,0 +1,29 @@
+{
+  "name": "parallel-park-while-everyone-watches",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "npm run test:bags && npm run test:voices && node tests/check.mjs && node tests/check.mjs mobile",
+    "test:bags": "node tests/bags.mjs",
+    "test:voices": "node tests/voices.mjs"
+  },
+  "type": "module",
+  "dependencies": {
+    "@fontsource/anton": "^5.3.1",
+    "@fontsource/barlow": "^5.3.1",
+    "@fontsource/barlow-condensed": "^5.3.1",
+    "@fontsource/yellowtail": "^5.3.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.187.0",
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4"
+  },
+  "private": true,
+  "description": "A 3D parallel parking game with a live audience and a public shame meter.",
+  "homepage": "https://games.sindakhenine.com/parking/"
+}
